@@ -2,6 +2,6 @@
 
 New to it? Start with the **[Flight Manual](Flight-Manual)**: one complete approach to KSC runway 27, step by step.
 
-![](https://github.com/Rjoande/AtmosphereApproach/blob/main/wiki-images/fm_home.jpg)
+![](https://github.com/Rjoande/AtmosphereApproach/blob/main/images/fm-home.jpg)
 
 Download, requirements and installation: see the [repository](https://github.com/Rjoande/AtmosphereApproach). Questions and feedback: [forum thread](https://forum.kerbalspaceprogram.com/topic/231869-1125-atmosphereapproach-landing-controller-for-atmosphereautopilot/).
