@@ -16,4 +16,4 @@
 - [Quick reference](Flight-Manual#quick-reference)
 
 ---
-[Repository](https://github.com/Rjoande/AtmosphereApproach) · [Forum](https://forum.kerbalspaceprogram.com/topic/231869-1125-atmosphereapproach-landing-controller-for-atmosphereautopilot/)
+[Repository](https://github.com/Rjoande/ApproachAutopilot) · [Forum](https://forum.kerbalspaceprogram.com/topic/231869-1125-approach-autopilot-landing-controller-for-atmosphereautopilot/)
