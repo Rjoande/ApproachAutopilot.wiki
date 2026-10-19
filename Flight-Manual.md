@@ -1,4 +1,4 @@
-*AtmosphereApproach: your first automatic ILS approach, step by step.*
+*Approach Autopilot: your first automatic ILS approach, step by step.*
 
 This manual walks you through one complete approach to **KSC runway 27**, from take-off to the moment the autopilot hands the aircraft back to you, a few seconds before touchdown. It takes about ten minutes of game time. Once you have flown it, the [Quick reference](#quick-reference) at the bottom is all you need.
 
@@ -31,9 +31,9 @@ You need three mods in `GameData`:
 
 - **AtmosphereAutopilot** 1.6.1
 - **NavInstruments Continued** 0.8.1 or later
-- **AtmosphereApproach**
+- **Approach Autopilot**
 
-For your first approach pick an aircraft that AtmosphereAutopilot's **Cruise Flight** already flies well: a small jet, nothing exotic. Jets are also the easiest on speed (see [Speed](#10-speed)).
+For your first approach pick an aircraft that AtmosphereAutopilot's **Cruise Flight** already flies well: a small jet, nothing exotic. With a jet APR can also fly the throttle for you (see [Speed](#10-speed)).
 
 Take off from KSC and climb to about **1500 m**. Fly **east, out over the sea**: runway 27 is approached from the east, and flat water makes the first try easier.
 
@@ -45,7 +45,7 @@ Take off from KSC and climb to about **1500 m**. Fly **east, out over the sea**:
 
 On a real airliner you don't "switch to" the approach autopilot: you keep flying with heading and altitude modes, and you **arm** APR. The aircraft carries on as before until it meets the localizer; only then does APR take over.
 
-AtmosphereApproach works the same way inside AtmosphereAutopilot:
+Approach Autopilot works the same way inside AtmosphereAutopilot:
 
 - **Before capture** your usual controller flies: **Cruise Flight**, **Fly-By-Wire**, or you by hand. Switch between them in the manager as often as you like; an armed APR keeps watching in the background.
 - **At localizer capture** APR selects itself in the manager and flies the approach.
@@ -117,8 +117,6 @@ With a runway pack (or just to see what's around) click the runway name: the **R
 - The selection is the same as the NavInstruments HSI: change it in either place and the other follows.
 
 > **INS target active: selection locked** — a stock waypoint is active, and NavInstruments navigates to it instead of a runway (shown as **INS** in the Approach window). Deactivate the waypoint to choose a runway again.
-
-![Runway list locked when INS is selected](https://github.com/Rjoande/AtmosphereApproach/blob/main/images/fm-04b-ins-locked.jpg)
 
 The Runways window closes with its `x`, by clicking the runway name again, or together with the Approach window. It remembers its position, filters and sorting.
 
@@ -255,7 +253,7 @@ APR behaves like a real approach mode: if it can't fly a stable approach, it won
 | *APR off: runway lost* | The runway disappeared (waypoint activated, body changed). | Choose the runway again and re-arm. |
 | *INS target active: selection locked* in the Runways window | A stock waypoint is active. | Deactivate it. |
 | *NavInstruments not found* in the Approach window | NavInstruments is missing or didn't load. | Install NavInstruments Continued 0.8.1+. |
-| No *Approach controller* in the manager | AtmosphereApproach didn't load. | Check that AtmosphereAutopilot and NavInstruments are installed, then look for `[AtmosphereApproach]` in `KSP.log`. |
+| No *Approach controller* in the manager | Approach Autopilot didn't load, or is disabled because the old GameData/AtmosphereApproach folder is still installed (the main menu says so). | Check that AtmosphereAutopilot and NavInstruments are installed, then look for `[ApproachAutopilot]` in `KSP.log`. |
 
 ![Gate line examples: too close, above GS](https://github.com/Rjoande/AtmosphereApproach/blob/main/images/fm-13-refusals.jpg)
 
