@@ -68,7 +68,7 @@ So you will mostly *look at* the Approach window, not select the Approach contro
 
 Here is the Approach window:
 
-![The Approach window, annotated](https://github.com/Rjoande/AtmosphereApproach/blob/main/images/fm-03-window-tour.jpg)
+![The Approach window, annotated](https://github.com/Rjoande/AtmosphereApproach/blob/main/images/fm-03-window-tour.png)
 
 | # | Line | What it tells you |
 |---|---|---|
@@ -77,10 +77,11 @@ Here is the Approach window:
 | 3 | **APR** button | Arms and disarms APR. Its label shows the state: *off*, *ARMED*, *LOC captured - GS armed*, *LOC + GS captured*, *MINIMUMS*. |
 | 4 | Gate line | What APR is waiting for, or why it won't capture. **Read this line first.** |
 | 5 | **DME / LOC / GS** | Distance to the runway, and how far you are off the localizer and the glideslope (degrees). |
-| 6 | **above rwy / spd** | Height above the runway and speed. |
-| 7 | **track / rwy / intercept / xtk** | Your ground track, the runway heading, your intercept angle and your distance from the centerline (*R* / *L* = right / left of it). |
-| 8 | **GS at ... / intercept hdg** | Intercept helpers, shown while armed: the glideslope altitude at the outer marker and a heading that joins the centerline. |
-| 9 | Bottom line | Who is flying: *Cruise Flight flies*, *Standard Fly-By-Wire flies*, *pilot flies*, or *APR flies* with the commanded heading and vertical speed. |
+| 6 | **spd / target** | Your speed, the speed to fly now and how far off you are (*on speed*, *+12 fast*, *-5 slow*). See [Speed](#10-speed). |
+| 7 | **above rwy / throttle** | Height above the runway, and who works the throttle: *APR*, *AA* (AtmosphereAutopilot's speed control) or *pilot*. |
+| 8 | **track / rwy / intercept / xtk** | Your ground track, the runway heading, your intercept angle and your distance from the centerline (*R* / *L* = right / left of it). |
+| 9 | **GS at ... / intercept hdg** | Intercept helpers, shown while armed: the glideslope altitude at the outer marker and a heading that joins the centerline. |
+| 10 | Bottom line | Who is flying: *Cruise Flight flies*, *Standard Fly-By-Wire flies*, *pilot flies*, or *APR flies* with the commanded heading and vertical speed. |
 
 The numbers are live even when APR is off: the window doubles as a simple ILS display.
 
@@ -217,12 +218,40 @@ Congratulations, that was your first automatic approach!
 
 ## 10. Speed
 
-APR **does not touch the throttle**, like a light-aircraft autopilot without autothrottle. Two options:
+An approach is flown **slowing down**: you want to arrive at the decision height at your landing speed, not at cruise speed. APR computes the right speed for every point of the approach and shows it on the **spd** line, whether or not it flies the throttle.
 
-- **By hand:** set the approach speed with the throttle. Slow down before the glideslope capture: it is harder once descending.
-- **AtmosphereAutopilot's speed control:** tick **Couple AA speed control** and APR keeps AA's speed setpoint during the approach (the *spd* line shows *hold ...*). Jets and rockets only: AA's thrust controller has no model for propellers or rotors.
+### The speed to fly
 
-Propeller and rotor aircraft fly the approach exactly like jets: just keep the speed by hand.
+Set **speed at DH (m/s)** to the speed you want at minimums (default 80 m/s; saved per craft). From there APR works backwards: the further you are from the decision height, the faster you may still be, with a gentle deceleration of 1 m/s per second.
+
+| Distance to the DH point | Highest speed (with 80 m/s at DH) |
+|---|---|
+| 10 km | 162 m/s |
+| 5 km | 128 m/s |
+| 2 km | 102 m/s |
+| at DH | 80 m/s |
+
+The **target** on the spd line is your current speed (or the speed you had at localizer capture, or AtmosphereAutopilot's speed setpoint if its speed control is on), capped by that limit and never below the speed at DH. So if you arrive slow, APR doesn't ask you to speed up; if you arrive fast, the target comes down smoothly as you get closer.
+
+### Who works the throttle
+
+The **throttle:** line tells you:
+
+- **APR**: tick **APR speed control** and, from localizer capture on, APR flies the throttle to the target. Throttle only: **airbrakes stay yours**, and you may need them on a slippery aircraft.
+- **AA**: before capture, AtmosphereAutopilot's speed control (from Cruise Flight or Fly-By-Wire) is holding its setpoint.
+- **pilot**: you. Follow the spd line: *on speed* is within 3 m/s, otherwise it says how many m/s *fast* or *slow* you are.
+
+![spd and throttle lines with APR speed control on](https://github.com/Rjoande/AtmosphereApproach/blob/main/images/fm-14-speed.png)
+
+APR speed control works with **jets and rockets** only: AtmosphereAutopilot's thrust controller has no model for propellers or rotors. Propeller and rotor aircraft fly the approach exactly like jets; just keep the speed by hand, following the spd line.
+
+### Too fast for the glideslope
+
+A fast aircraft can't lose its energy on a 3 degree slope. With APR speed control on, if you meet the glideslope more than 15% above the speed limit for that distance, APR **doesn't start the descent**: the gate line reads *too fast for GS: 180 m/s, max 164, slowing down*, and APR keeps holding altitude on the localizer while it slows down.
+
+The warning already shows while you are still below the beam, so there is time to fix it: deploy the airbrakes. If you are slow enough when the beam reaches you, APR captures it as usual. If you fly through the beam still too fast, you end up above it: fly out and re-intercept, or enable *Allow GS capture from above*.
+
+> Above Mach 1 the spd line turns **red** and reads *slow down*: supersonic approaches are not supported yet.
 
 ---
 
@@ -249,13 +278,14 @@ APR behaves like a real approach mode: if it can't fly a stable approach, it won
 | *intercept angle ... deg, flying away from the runway* | Heading away from the runway. | Turn towards it, 30 degrees or less from the runway heading. |
 | *above GS ...: no capture from above, get below the beam* | Glideslope capture from above is refused by default. | Descend below the beam, or tick *Allow GS capture from above* under *Advanced*. |
 | *APR: localizer lost*, button back to **ARMED** | Drifted too far off the centerline (3x the capture band). | Your previous controller flies again and APR is still armed: fly back to the centerline. |
+| *too fast for GS: ... m/s, max ..., slowing down* | Too fast to lose the energy on the glideslope (APR speed control on). | Airbrakes. See [Too fast for the glideslope](#too-fast-for-the-glideslope). |
 | *APR: glideslope lost, holding ... m*, button back to **LOC captured** | Too far off the glideslope. | APR holds the current altitude on the localizer and recaptures from below. |
 | *APR off: runway lost* | The runway disappeared (waypoint activated, body changed). | Choose the runway again and re-arm. |
 | *INS target active: selection locked* in the Runways window | A stock waypoint is active. | Deactivate it. |
 | *NavInstruments not found* in the Approach window | NavInstruments is missing or didn't load. | Install NavInstruments Continued 0.8.1+. |
 | No *Approach controller* in the manager | Approach Autopilot didn't load, or is disabled because the old GameData/AtmosphereApproach folder is still installed (the main menu says so). | Check that AtmosphereAutopilot and NavInstruments are installed, then look for `[ApproachAutopilot]` in `KSP.log`. |
 
-![Gate line examples: too close, above GS](https://github.com/Rjoande/AtmosphereApproach/blob/main/images/fm-13-refusals.jpg)
+![Gate line examples: too close, above GS](https://github.com/Rjoande/AtmosphereApproach/blob/main/images/fm-13-refusals.png)
 
 ---
 
@@ -271,7 +301,8 @@ The defaults are tuned for a standard 3 degree ILS approach: you shouldn't need 
 | LOC capture (deg) | 2 | Localizer capture band. |
 | GS capture (deg) | 0.35 | Glideslope capture band. |
 | min final DME (m) | 5000 | No localizer capture closer than this. |
-| Couple AA speed control | off | Keep AA's speed setpoint during the approach. |
+| APR speed control | off | APR flies the throttle from localizer capture on (jets and rockets). |
+| speed at DH (m/s) | 80 | Speed to reach at the decision height. Saved per craft. |
 | Minimums: master off (else FBW) | off | What happens at minimums. |
 | Director / Thrust controller GUI | off | Open the underlying AtmosphereAutopilot windows. |
 
@@ -287,6 +318,8 @@ The defaults are tuned for a standard 3 degree ILS approach: you shouldn't need 
 | director strength mult | 0.6 | Softens AA's director during the approach. Saved per craft. |
 | Allow GS capture from above | off | Capture the glideslope when coming from above. |
 | Decision height on radar altitude | on | Disconnect at the decision height above the ground below, if that comes first (hilly approaches). |
+| GS capture speed margin (%) | 15 | How much faster than the speed limit you may be and still capture the glideslope (APR speed control only). |
+| speed envelope decel (m/s2) | 1 | Deceleration behind the speed limit: higher = you may stay fast for longer. |
 
 **Runways window**: filters, thresholds, sorting and window position are remembered.
 
@@ -301,7 +334,7 @@ Everything is saved in AtmosphereAutopilot's own settings files, together with y
 3. Fly **more than 5 km** out, **below the glideslope**, towards the centerline at **30 deg or less** (use *intercept hdg*).
 4. **Arm** APR (button or hotkey). Read the gate line. Cruise Flight keeps flying.
 5. *LOC captured*: APR takes over, turns onto the centerline and holds altitude.
-6. *LOC + GS captured*: APR descends. **Manage the throttle.**
+6. *LOC + GS captured*: APR descends. **Speed**: APR speed control, or follow the spd line with the throttle.
 7. *MINIMUMS*: APR hands over to you. Flare, touch down, brake.
 
 ---
