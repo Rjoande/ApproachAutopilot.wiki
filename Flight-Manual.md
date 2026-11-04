@@ -97,7 +97,7 @@ Step with the **Runway** `<` `>` buttons until you see **SC27** (heading 270, el
 
 With a runway pack (or just to see what's around) click the runway name: the **Runways** window opens next to the Approach window.
 
-![The Runways window, annotated](images/fm-04-runways.jpg)
+![The Runways window, annotated](images/fm-04-runways.png)
 
 - **Columns**: runway name, heading, distance in km, intercept angle in degrees (the angle between your track and the runway). Click a column header to sort by it; click it again to reverse the order.
 - **Click a runway name** to tune it. The window stays open, and the tuned runway is shown in green.
