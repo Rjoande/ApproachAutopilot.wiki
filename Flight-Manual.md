@@ -1,8 +1,8 @@
 *Approach Autopilot: your first automatic ILS approach, step by step.*
 
-This manual walks you through one complete approach to **KSC runway 27**, from take-off to the moment the autopilot hands the aircraft back to you, a few seconds before touchdown. It takes about ten minutes of game time. Once you have flown it, the [Quick reference](#quick-reference) at the bottom is all you need.
+This manual walks you through one complete approach to **KSC runway 27**, from take-off to the moment the autopilot hands the aircraft back to you, a few seconds before touchdown. It takes about ten minutes of game time. Want the autopilot to land too? Fly this one first, then go to [Autoland](Autoland). Once you have flown it, the [Quick reference](#quick-reference) at the bottom is all you need.
 
-> **What APR does, in one sentence:** you fly towards the runway and arm APR; when you meet the runway centerline (the *localizer*) APR takes over, lines up, descends on a fixed slope (the *glideslope*) and gives the controls back to you at the *decision height*. The flare, the touchdown and the brakes are yours.
+> **What APR does, in one sentence:** you fly towards the runway and arm APR; when you meet the runway centerline (the *localizer*) APR takes over, lines up, descends on a fixed slope (the *glideslope*) and gives the controls back to you at the *decision height*. The flare, the touchdown and the brakes are yours, unless you switch [Autoland](Autoland) on.
 
 ---
 
@@ -37,6 +37,8 @@ For your first approach pick an aircraft that AtmosphereAutopilot's **Cruise Fli
 
 Take off from KSC and climb to about **1500 m**. Fly **east, out over the sea**: runway 27 is approached from the east, and flat water makes the first try easier.
 
+If the AtmosphereAutopilot master is already on, [Ground assist](Ground-Assist) keeps you straight during the take-off run: you will see *GND: runway track SC09* top right when you open the throttle.
+
 ![Departing KSC eastbound over the sea](images/fm-01-departure.jpg)
 
 ---
@@ -50,7 +52,7 @@ Approach Autopilot works the same way inside AtmosphereAutopilot:
 - **Before capture** your usual controller flies: **Cruise Flight**, **Fly-By-Wire**, or you by hand. Switch between them in the manager as often as you like; an armed APR keeps watching in the background.
 - **At localizer capture** APR selects itself in the manager and flies the approach.
 - **If the localizer is lost**, APR gives the aircraft back to the controller that was flying before, and stays armed.
-- **At minimums**, Fly-By-Wire gets the aircraft.
+- **At minimums**, Fly-By-Wire gets the aircraft (or, with Autoland on, APR flies on to the runway).
 
 So you will mostly *look at* the Approach window, not select the Approach controller.
 
@@ -70,18 +72,22 @@ Here is the Approach window:
 
 ![The Approach window, annotated](images/fm-03-window-tour.png)
 
+> *The screenshots in this manual are from v1.1: the window had no Autoland and Ground assist rows yet (10 and 11 below), and its last line was number 10.*
+
 | # | Line | What it tells you |
 |---|---|---|
 | 1 | **Runway** `<` `[SC27]` `>` | The runway APR will fly to. Click the name to open the **Runways** list; `<` `>` step through the runways. Below: heading, elevation and full name. |
 | 2 | **GS** `<` `>` | The glideslope angle (3.0 deg is standard). |
-| 3 | **APR** button | Arms and disarms APR. Its label shows the state: *off*, *ARMED*, *LOC captured - GS armed*, *LOC + GS captured*, *MINIMUMS*. |
+| 3 | **APR** button | Arms and disarms APR. Its label shows the state: *off*, *ARMED*, *LOC captured - GS armed*, *LOC + GS captured*, *MINIMUMS*; with Autoland on also *FINAL*, *FLARE*, *TOUCHDOWN*, *ROLLOUT*, *GO AROUND*. |
 | 4 | Gate line | What APR is waiting for, or why it won't capture. **Read this line first.** |
 | 5 | **DME / LOC / GS** | Distance to the runway, and how far you are off the localizer and the glideslope (degrees). |
 | 6 | **spd / target** | Your speed, the speed to fly now and how far off you are (*on speed*, *+12 fast*, *-5 slow*). See [Speed](#10-speed). |
 | 7 | **above rwy / throttle** | Height above the runway, and who works the throttle: *APR*, *AA* (AtmosphereAutopilot's speed control) or *pilot*. |
 | 8 | **track / rwy / intercept / xtk** | Your ground track, the runway heading, your intercept angle and your distance from the centerline (*R* / *L* = right / left of it). |
 | 9 | **GS at ... / intercept hdg** | Intercept helpers, shown while armed: the glideslope altitude at the outer marker and a heading that joins the centerline. |
-| 10 | Bottom line | Who is flying: *Cruise Flight flies*, *Standard Fly-By-Wire flies*, *pilot flies*, or *APR flies* with the commanded heading and vertical speed. |
+| 10 | **Autoland** / *settings* | Autoland on or off, with its style; *settings* opens the Autoland window. See [Autoland](Autoland). |
+| 11 | **Ground assist** / *settings* | Ground assist on or off, with what it is doing (*idle*, *takeoff*, *landing roll*); *settings* opens its window. See [Ground assist](Ground-Assist). |
+| 12 | Bottom line | Who is flying: *Cruise Flight flies*, *Standard Fly-By-Wire flies*, *pilot flies*, or *APR flies* with the commanded heading and vertical speed. |
 
 The numbers are live even when APR is off: the window doubles as a simple ILS display.
 
@@ -199,7 +205,7 @@ Now **watch your speed**: on a 3 degree slope a jet tends to accelerate. Pull th
 
 ## 9. Minimums: hand-over to the pilot
 
-At the **decision height** (30 m above the runway by default) APR disconnects:
+At the **decision height** (60 m above the runway by default) APR disconnects:
 
 - Top right: **MINIMUMS - autopilot disconnected**.
 - Fly-By-Wire takes the aircraft, with its AoA and G limits to help you; APR is off.
@@ -213,6 +219,10 @@ Now it's yours: **throttle to idle, flare, touch down, brakes**.
 Congratulations, that was your first automatic approach!
 
 > Prefer a clean disconnect? Tick **Minimums: master off (else FBW)**: at minimums AtmosphereAutopilot switches off completely and you fly with stock SAS or by hand.
+
+> After touchdown [Ground assist](Ground-Assist) keeps the aircraft on the centerline while you brake (*GND: runway track SC27*), and lets go below 15 m/s. It needs the master on: with *Minimums: master off* it does not work.
+
+Next step: let APR do this part too, with [Autoland](Autoland).
 
 ---
 
@@ -282,6 +292,9 @@ APR behaves like a real approach mode: if it can't fly a stable approach, it won
 | *APR: glideslope lost, holding ... m*, button back to **LOC captured** | Too far off the glideslope. | APR holds the current altitude on the localizer and recaptures from below. |
 | *APR off: runway lost* | The runway disappeared (waypoint activated, body changed). | Choose the runway again and re-arm. |
 | *INS target active: selection locked* in the Runways window | A stock waypoint is active. | Deactivate it. |
+| *TERRAIN - autopilot disconnected* | At the decision height the ground below is well above the runway level (a hill, or a wrong runway definition). | Land by hand, or go around. |
+| *APR: pitch authority limit - raise speed at DH* | The elevator has been at its stop for a second: too slow for this aircraft. | Raise *speed at DH*. |
+| *APR: AA speed control off* | AtmosphereAutopilot's own speed control was on at the hand-over: APR switches it off so that it does not chase its old setpoint. | Nothing: the throttle lever is where APR left it. |
 | *NavInstruments not found* in the Approach window | NavInstruments is missing or didn't load. | Install NavInstruments Continued 0.8.1+. |
 | No *Approach controller* in the manager | Approach Autopilot didn't load, or is disabled because the old GameData/AtmosphereApproach folder is still installed (the main menu says so). | Check that AtmosphereAutopilot and NavInstruments are installed, then look for `[ApproachAutopilot]` in `KSP.log`. |
 
@@ -297,13 +310,15 @@ The defaults are tuned for a standard 3 degree ILS approach: you shouldn't need 
 
 | Setting | Default | What it does |
 |---|---|---|
-| decision height (m) | 30 | Height above the runway where APR disconnects. Saved per craft. |
+| decision height (m) | 60 | Height above the runway where APR disconnects. Saved per craft; craft flown before v1.2.0 keep their saved value. |
 | LOC capture (deg) | 2 | Localizer capture band. |
 | GS capture (deg) | 0.35 | Glideslope capture band. |
 | min final DME (m) | 5000 | No localizer capture closer than this. |
 | APR speed control | off | APR flies the throttle from localizer capture on (jets and rockets). |
 | speed at DH (m/s) | 80 | Speed to reach at the decision height. Saved per craft. |
 | Minimums: master off (else FBW) | off | What happens at minimums. |
+| Autoland | off | APR flies on below the decision height. Saved per craft. See [Autoland](Autoland). |
+| Ground assist | on | Keeps the aircraft straight on the wheels. Saved per craft. See [Ground assist](Ground-Assist). |
 | Director / Thrust controller GUI | off | Open the underlying AtmosphereAutopilot windows. |
 
 **Advanced** (for tuning; leave them alone unless an aircraft misbehaves)
@@ -320,6 +335,7 @@ The defaults are tuned for a standard 3 degree ILS approach: you shouldn't need 
 | Decision height on radar altitude | on | Disconnect at the decision height above the ground below, if that comes first (hilly approaches). |
 | GS capture speed margin (%) | 15 | How much faster than the speed limit you may be and still capture the glideslope (APR speed control only). |
 | speed envelope decel (m/s2) | 1 | Deceleration behind the speed limit: higher = you may stay fast for longer. |
+| Telemetry | off | Records every take-off and landing in `KSP.log` and shows the numbers under the altimeter. Switch it on to report a problem. |
 
 **Runways window**: filters, thresholds, sorting and window position are remembered.
 
@@ -335,8 +351,8 @@ Everything is saved in AtmosphereAutopilot's own settings files, together with y
 4. **Arm** APR (button or hotkey). Read the gate line. Cruise Flight keeps flying.
 5. *LOC captured*: APR takes over, turns onto the centerline and holds altitude.
 6. *LOC + GS captured*: APR descends. **Speed**: APR speed control, or follow the spd line with the throttle.
-7. *MINIMUMS*: APR hands over to you. Flare, touch down, brake.
+7. *MINIMUMS*: APR hands over to you. Flare, touch down, brake. (With Autoland on it lands by itself: see [Autoland](Autoland).)
 
 ---
 
-*Coming in later versions: approach speed management (Vref at minimums), go-around, automatic vectors to final, unpowered and steep glide approaches for shuttle-style landings. This manual will grow with them.*
+*Coming in later versions: go-around on command, automatic vectors to final, unpowered and steep glide approaches for shuttle-style landings. This manual will grow with them.*

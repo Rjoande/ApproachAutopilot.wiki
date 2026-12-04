@@ -1,6 +1,8 @@
-**Approach Autopilot** (formerly AtmosphereApproach) adds an **APR** (ILS approach) mode to [AtmosphereAutopilot](https://github.com/Boris-Barboris/AtmosphereAutopilot): arm it, and when you meet the runway centerline it captures the localizer and the glideslope and flies the approach down to the decision height, where it hands the aircraft back to you for the landing. Runways and glideslopes come from [NavInstruments](https://github.com/linuxgurugamer/NavInstruments).
+**Approach Autopilot** (formerly AtmosphereApproach) adds an **APR** (ILS approach) mode to [AtmosphereAutopilot](https://github.com/Boris-Barboris/AtmosphereAutopilot): arm it, and when you meet the runway centerline it captures the localizer and the glideslope and flies the approach down to the decision height, where it hands the aircraft back to you for the landing. Or, with **Autoland** on, it lands: flare, touchdown, rollout and brakes. Runways and glideslopes come from [NavInstruments](https://github.com/linuxgurugamer/NavInstruments).
 
-New to it? Start with the **[Flight Manual](Flight-Manual)**: one complete approach to KSC runway 27, step by step.
+- **[Flight Manual](Flight-Manual)**: your first approach to KSC runway 27, step by step. Start here.
+- **[Autoland](Autoland)**: the same approach, all the way to taxi speed.
+- **[Ground assist](Ground-Assist)**: straight on the runway, on take-off and after landing.
 
 ![](images/fm-home.jpg)
 
