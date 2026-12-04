@@ -15,5 +15,17 @@
 - [Settings](Flight-Manual#13-settings)
 - [Quick reference](Flight-Manual#quick-reference)
 
+**[Autoland](Autoland)**
+- [Before you try it](Autoland#1-before-you-try-it)
+- [Flare and RETARD](Autoland#4-flare-and-retard)
+- [Rollout and autobrake](Autoland#6-rollout-and-autobrake)
+- [Settings](Autoland#9-settings)
+
+**[Ground assist](Ground-Assist)**
+- [Take-off run](Ground-Assist#1-the-take-off-run)
+- [Landing roll](Ground-Assist#3-the-landing-roll)
+- [Autobrake](Ground-Assist#5-autobrake)
+- [Hotkeys](Ground-Assist#6-hotkeys)
+
 ---
 [Repository](https://github.com/Rjoande/ApproachAutopilot) · [Forum](https://forum.kerbalspaceprogram.com/topic/231869-1125-approach-autopilot-landing-controller-for-atmosphereautopilot/)
