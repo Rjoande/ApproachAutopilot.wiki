@@ -199,7 +199,7 @@ When the glideslope deviation reaches the capture band (0.35 degrees by default)
 
 Now **watch your speed**: on a 3 degree slope a jet tends to accelerate. Pull the throttle back (see [Speed](#10-speed)).
 
-![Final approach, runway ahead](images/fm-10-final_2.jpg)
+![Final approach at sunset, gear down, runway ahead](images/fm-10-final_2.jpg)
 
 ---
 
@@ -216,7 +216,7 @@ Next to the **decision height (m)** field the window shows the lowest value wort
 
 ![MINIMUMS: message top right, threshold just ahead](images/fm-11-minimums.jpg)
 
-![Touchdown](images/fm-12-touchdown_1.jpg)
+![A moment before touchdown](images/fm-12-touchdown_1.jpg)
 
 Congratulations, that was your first automatic approach!
 
