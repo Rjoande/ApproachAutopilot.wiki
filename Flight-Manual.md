@@ -72,7 +72,7 @@ Here is the Approach window:
 
 ![The Approach window, annotated](images/fm-03-window-tour.png)
 
-> *The screenshots in this manual are from v1.1: the window had no Autoland and Ground assist rows yet (10 and 11 below), and its last line was number 10.*
+> *The screenshots were taken on a modded Kerbin, where the runways are listed as KSC09 and KSC27 and sit higher: 319 m instead of 70 m. Two of them, the Runways window and the minimums, are from v1.1: the Approach window had no Autoland and Ground assist rows yet.*
 
 | # | Line | What it tells you |
 |---|---|---|
@@ -145,7 +145,7 @@ In practice, from the sea east of KSC:
 - Fly away from the runway until DME reads **15 km** or more, a few km to one side of the centerline.
 - Turn towards the centerline, using the **intercept hdg** shown in the window as Cruise Flight's heading.
 
-![Flying the intercept heading: Approach window and Cruise Flight window](images/fm-06-vectors.jpg)
+![Flying the intercept heading: Approach window and Cruise Flight window](images/fm-06-vectors.png)
 
 ---
 
@@ -195,7 +195,7 @@ When the glideslope deviation reaches the capture band (0.35 degrees by default)
 - Top right: **APR: glideslope captured**. The button reads **LOC + GS captured**.
 - The aircraft pitches down and descends on the glideslope, tracking the centerline at the same time. The bottom line shows the commanded vertical speed.
 
-![LOC + GS captured: both deviations near zero](images/fm-09-gs.jpg)
+![LOC + GS captured: message top right, the descent is about to start](images/fm-09-gs.jpg)
 
 Now **watch your speed**: on a 3 degree slope a jet tends to accelerate. Pull the throttle back (see [Speed](#10-speed)).
 
@@ -211,6 +211,8 @@ At the **decision height** (60 m above the runway by default) APR disconnects:
 - Fly-By-Wire takes the aircraft, with its AoA and G limits to help you; APR is off.
 
 Now it's yours: **throttle to idle, flare, touch down, brakes**.
+
+Next to the **decision height (m)** field the window shows the lowest value worth setting for this aircraft (*min N*): the height it needs to stop the descent and, with Autoland on, to flare. The field turns **red** below it. It is advice only: your number is the one that counts.
 
 ![MINIMUMS: message top right, threshold just ahead](images/fm-11-minimums.jpg)
 
@@ -255,6 +257,27 @@ The **throttle:** line tells you:
 
 APR speed control works with **jets and rockets** only: AtmosphereAutopilot's thrust controller has no model for propellers or rotors. Propeller and rotor aircraft fly the approach exactly like jets; just keep the speed by hand, following the spd line.
 
+### Minimum speed
+
+About ten seconds after take-off APR starts estimating the **lowest speed your aircraft can fly**, with a 10% margin, and the speed that still leaves **30% of the pitch control** in reserve. The higher of the two is the advised speed, shown next to **speed at DH (m/s)**:
+
+- *min 52*: the advised value. If your number is lower, the field turns **red**.
+- **auto**: press it and APR uses the advised speed instead of your number. The field turns grey and shows it. Saved per craft.
+
+![speed at DH below the advised value: red field, "min 52" and the auto button](images/fm-15-min-speed.png)
+
+With **APR speed control** on, APR also protects the approach:
+
+- it does not slow below the advised speed: **APR: speed at DH 40 below min speed - flying 52**, and the spd line says *(min speed)* next to the target;
+- it stops slowing down when the elevator is 70% used: **APR: pitch at 70% - holding 52 m/s**;
+- it speeds up if the elevator reaches its stop and the aircraft keeps sinking: **APR: pitch limit - speed raised to 55**.
+
+With the throttle in your hands APR can only warn you: **APR: LOW SPEED - add power**.
+
+**Near the ground**, less than 300 m above the runway, an aircraft that sinks at its lift limit or drops out of the glideslope **goes around**: full throttle (even if the throttle was yours), straight ahead up to 300 m, then Cruise Flight or Fly-By-Wire gets it back with APR armed.
+
+> The estimate is rough at cruise speed and settles as you slow down: read it on final, not at 200 m/s. It stands still under physics warp and for three seconds after. It needs the AtmosphereAutopilot master on, with the AoA moderation that Fly-By-Wire has by default.
+
 ### Too fast for the glideslope
 
 A fast aircraft can't lose its energy on a 3 degree slope. With APR speed control on, if you meet the glideslope more than 15% above the speed limit for that distance, APR **doesn't start the descent**: the gate line reads *too fast for GS: 180 m/s, max 164, slowing down*, and APR keeps holding altitude on the localizer while it slows down.
@@ -294,6 +317,11 @@ APR behaves like a real approach mode: if it can't fly a stable approach, it won
 | *INS target active: selection locked* in the Runways window | A stock waypoint is active. | Deactivate it. |
 | *TERRAIN - autopilot disconnected* | At the decision height the ground below is well above the runway level (a hill, or a wrong runway definition). | Land by hand, or go around. |
 | *APR: pitch authority limit - raise speed at DH* | The elevator has been at its stop for a second: too slow for this aircraft. | Raise *speed at DH*. |
+| *APR: speed at DH 40 below min speed - flying 52* | Your *speed at DH* is too low for this aircraft (APR speed control on). | Nothing: APR flies the higher speed. Raise *speed at DH*, or press **auto**. See [Minimum speed](#minimum-speed). |
+| *APR: pitch at 70% - holding 52 m/s* | Slower than this, too little elevator would be left for the flare. | Nothing: APR stops slowing down. |
+| *APR: pitch limit - speed raised to 55* | The elevator is at its stop and the aircraft is sinking. | Raise *speed at DH* for the next approach. |
+| *APR: LOW SPEED - add power* | Below the minimum speed, with the throttle in your hands. | Throttle up. |
+| *APR: GO AROUND (glideslope lost low)* / *(sinking at the lift limit)* | Below 300 m the aircraft could not hold the glideslope. | Let it climb, then fly out and re-intercept, faster. |
 | *APR: AA speed control off* | AtmosphereAutopilot's own speed control was on at the hand-over: APR switches it off so that it does not chase its old setpoint. | Nothing: the throttle lever is where APR left it. |
 | *NavInstruments not found* in the Approach window | NavInstruments is missing or didn't load. | Install NavInstruments Continued 0.8.1+. |
 | No *Approach controller* in the manager | Approach Autopilot didn't load, or is disabled because the old GameData/AtmosphereApproach folder is still installed (the main menu says so). | Check that AtmosphereAutopilot and NavInstruments are installed, then look for `[ApproachAutopilot]` in `KSP.log`. |
@@ -310,12 +338,13 @@ The defaults are tuned for a standard 3 degree ILS approach: you shouldn't need 
 
 | Setting | Default | What it does |
 |---|---|---|
-| decision height (m) | 60 | Height above the runway where APR disconnects. Saved per craft; craft flown before v1.2.0 keep their saved value. |
+| decision height (m) | 60 | Height above the runway where APR disconnects; red below the advised *min*. Saved per craft; craft flown before v1.2.0 keep their saved value. |
 | LOC capture (deg) | 2 | Localizer capture band. |
 | GS capture (deg) | 0.35 | Glideslope capture band. |
 | min final DME (m) | 5000 | No localizer capture closer than this. |
 | APR speed control | off | APR flies the throttle from localizer capture on (jets and rockets). |
-| speed at DH (m/s) | 80 | Speed to reach at the decision height. Saved per craft. |
+| speed at DH (m/s) | 80 | Speed to reach at the decision height; red below the advised *min*. Saved per craft. |
+| auto | off | Use the advised speed instead of the number above. Saved per craft. See [Minimum speed](#minimum-speed). |
 | Minimums: master off (else FBW) | off | What happens at minimums. |
 | Autoland | off | APR flies on below the decision height. Saved per craft. See [Autoland](Autoland). |
 | Ground assist | on | Keeps the aircraft straight on the wheels. Saved per craft. See [Ground assist](Ground-Assist). |
@@ -335,7 +364,11 @@ The defaults are tuned for a standard 3 degree ILS approach: you shouldn't need 
 | Decision height on radar altitude | on | Disconnect at the decision height above the ground below, if that comes first (hilly approaches). |
 | GS capture speed margin (%) | 15 | How much faster than the speed limit you may be and still capture the glideslope (APR speed control only). |
 | speed envelope decel (m/s2) | 1 | Deceleration behind the speed limit: higher = you may stay fast for longer. |
-| Telemetry | off | Records every take-off and landing in `KSP.log` and shows the numbers under the altimeter. Switch it on to report a problem. |
+| min speed margin (%) | 10 | Added to the estimated minimum speed. |
+| pitch reserve (%), 0 = off | 30 | Share of the pitch control APR keeps free while it slows down. |
+| Min speed protection | on | Off: the window still shows the advice, but APR flies your number. |
+| Sink near the ground | go around | Below the go-around height (300 m, *climb to* in the Autoland window). Or *hold altitude*, as before v1.2.1. |
+| Telemetry | off | Records every take-off, approach and landing in `KSP.log` and shows the numbers under the altimeter. Switch it on to report a problem. |
 
 **Runways window**: filters, thresholds, sorting and window position are remembered.
 
@@ -350,7 +383,7 @@ Everything is saved in AtmosphereAutopilot's own settings files, together with y
 3. Fly **more than 5 km** out, **below the glideslope**, towards the centerline at **30 deg or less** (use *intercept hdg*).
 4. **Arm** APR (button or hotkey). Read the gate line. Cruise Flight keeps flying.
 5. *LOC captured*: APR takes over, turns onto the centerline and holds altitude.
-6. *LOC + GS captured*: APR descends. **Speed**: APR speed control, or follow the spd line with the throttle.
+6. *LOC + GS captured*: APR descends. **Speed**: APR speed control, or follow the spd line with the throttle. *speed at DH* red? Raise it, or press **auto**.
 7. *MINIMUMS*: APR hands over to you. Flare, touch down, brake. (With Autoland on it lands by itself: see [Autoland](Autoland).)
 
 ---

@@ -13,9 +13,11 @@ Line up, stand still, open the throttle. Above **75%** Ground assist engages:
 - on a runway NavInstruments knows: **GND: runway track SC09**, and it holds the **centerline**;
 - anywhere else: **GND: track hold 092**, and it holds a **straight line** on the heading you had.
 
-> *Screenshot coming soon: the take-off run, with GND: runway track top right.*
+![Throttle open on runway 09: GND: runway track top right, Ground assist: takeoff in the window](images/ga-01-takeoff.jpg)
 
-It lets go at lift-off. **Pitch is always yours**: rotate when you are ready.
+It lets go at lift-off; a short hop does not make it lose the line. **Pitch is always yours**: rotate when you are ready.
+
+From the **second flight** of a craft on it also keeps the **wings level** during the run: on the first one it does not know the ailerons yet.
 
 It never engages while you taxi: below 75% of throttle nothing happens.
 
@@ -34,7 +36,11 @@ Rudder, steering or ailerons you deflect are yours for as long as you hold them.
 - on a **runway track**, Ground assist goes back to the centerline;
 - on a **track hold**, it holds the new direction.
 
+While a line is held your **wheel steering fades with speed**, like the autopilot's own: full deflection at high speed would only tip the aircraft over. Want it back at full strength? Switch *Pilot steering* to *full at any speed* under *Advanced*.
+
 Steer gently at speed: after a full rudder kick the correction is sharp.
+
+Release the controls with the aircraft more than 45 degrees away from the line and Ground assist lets go (**GND: released**). It does not engage again by itself until you bring the throttle back (after a landing, until you slow down to taxi speed), so it won't fight you while you turn around; *GND track here* engages it at once.
 
 ## 5. Autobrake
 
@@ -69,7 +75,7 @@ Two entries in AtmosphereAutopilot's *Hotkeys manager*, unassigned by default:
 
 The **Ground assist window** opens with *settings* next to the Ground assist button.
 
-> *Screenshot coming soon: the Ground assist window.*
+![The Ground assist window](images/ga-02-window.png)
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -82,7 +88,7 @@ The **Ground assist window** opens with *settings* next to the Ground assist but
 | autobrake (m/s2) | 3 | Shared with Autoland. |
 | rejected takeoff (m/s2) | 6 | Shared with Autoland's *off the runway*. |
 
-All per craft. The status lines show what Ground assist is doing (*idle*, *takeoff*, *landing roll*, with the distance from the line and the heading error). **Advanced** holds the steering gains, shared by all craft.
+All per craft. The status lines show what Ground assist is doing (*idle*, *takeoff*, *landing roll*, with the distance from the line and the heading error). **Advanced** holds the steering gains and *Pilot steering*, shared by all craft: leave the gains alone unless an aircraft misbehaves.
 
 ## Known limits
 

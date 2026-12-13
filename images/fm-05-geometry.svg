@@ -95,7 +95,7 @@
 
   <circle cx="236" cy="512.4" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="2.5"/>
   <line x1="236" y1="518" x2="236" y2="532" stroke="#1f2328" stroke-width="1"/>
-  <text x="236" y="546" text-anchor="middle" fill="#1f2328" font-weight="bold">minimums (30 m): hand-over to the pilot</text>
+  <text x="236" y="546" text-anchor="middle" fill="#1f2328" font-weight="bold">minimums (60 m): hand-over to the pilot</text>
 
   <!-- legend -->
   <g font-size="12" fill="#1f2328">

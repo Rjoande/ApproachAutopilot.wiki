@@ -10,6 +10,7 @@
 - [Localizer and glideslope](Flight-Manual#7-localizer-capture-apr-takes-over)
 - [Minimums](Flight-Manual#9-minimums-hand-over-to-the-pilot)
 - [Speed](Flight-Manual#10-speed)
+- [Minimum speed](Flight-Manual#minimum-speed)
 - [Disarming](Flight-Manual#11-disarming-and-taking-over)
 - [When APR says no](Flight-Manual#12-when-apr-says-no)
 - [Settings](Flight-Manual#13-settings)

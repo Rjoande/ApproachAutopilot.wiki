@@ -8,15 +8,15 @@ With **Autoland** on, APR does not stop at the decision height: it flares, touch
 
 ## 1. Before you try it
 
-- **Launch from the runway** and let the aircraft sit still for a couple of seconds: APR measures the **gear height** (how high the root part sits above the wheels) and the **ground pitch** (the pitch at rest). Without them the flare starts at the wrong height.
+- **Launch from the runway** and let the aircraft sit still for a couple of seconds: APR measures the **gear height** (how high the root part sits above the wheels) and the **ground pitch** (the pitch at rest). Without them the flare starts at the wrong height. A craft that was never measured is also measured the first time it is parked on level ground.
 - Switch **APR speed control** on: only then APR works the throttle, and brings it to idle for you (*RETARD*). With it off the throttle is yours all the way down.
-- Set a **speed at DH** your aircraft can hold with some elevator to spare. If APR says *pitch authority limit - raise speed at DH*, it is too low.
+- Set a **speed at DH** your aircraft can hold with some elevator to spare. If the field turns red it is too low: raise it to the *min* shown next to it, or press **auto** (see [Minimum speed](Flight-Manual#minimum-speed)).
 
 ## 2. Switch it on
 
 In the Approach window press **Autoland**: the button reads *Autoland: Air Force style*. The *settings* button next to it opens the **Autoland window**.
 
-> *Screenshot coming soon: the Autoland window, annotated.*
+![The Autoland window](images/al-01-window.png)
 
 Two styles, chosen with the **Flare** button:
 
@@ -31,6 +31,8 @@ If the window says *gear height not measured: park and press Set*, park on level
 
 Fly the approach as usual. At the decision height the message is now **APR: MINIMUMS, aim point +0 m**, and nothing else happens: APR keeps flying. The button reads *FINAL - flare armed* (or *no flare*).
 
+![Minimums with Autoland on: APR keeps flying, the button reads FINAL - flare armed](images/al-04-minimums.jpg)
+
 Below the decision height APR keeps the centerline with small bank angles and trusts the ground it sees below over the published runway elevation. If that ground is well above the runway level it gives up: *TERRAIN - autopilot disconnected*.
 
 ## 4. Flare and RETARD
@@ -38,7 +40,7 @@ Below the decision height APR keeps the centerline with small bank angles and tr
 - **Air Force style**: a few metres above the runway the message is **APR: FLARE** and the nose comes up. With APR speed control on, **APR: RETARD** brings the throttle to idle (5% by default) at the same moment.
 - **Navy style**: no flare; *RETARD* comes at touchdown.
 
-> *Screenshot coming soon: FLARE and RETARD, top right of the screen.*
+![Flare over the threshold: FLARE and RETARD top right](images/al-02-flare.jpg)
 
 The status line of the Autoland window shows the height of the wheels above the runway and where the flare will start (*flare at ... m*).
 
@@ -56,17 +58,21 @@ If the aircraft bounces:
 
 Prefer no go-around? Switch **High bounce** to *flare again* in the Autoland window.
 
+APR also goes around **before** the touchdown, if the aircraft can't hold the glideslope near the ground: see [Minimum speed](Flight-Manual#minimum-speed).
+
 ## 6. Rollout and autobrake
 
 With the nose wheel down the message is **APR: ROLLOUT, nose down**: APR holds the centerline with rudder and wheel steering, and **APR: autobrake 3 m/s2** starts the braking.
 
-> *Screenshot coming soon: the rollout, with the autobrake working.*
+![Rollout on the centerline, autobrake on](images/al-03-rollout.jpg)
+
+> *The landing gear in the picture comes from a part mod and has no stock brakes: that is why the last message is there. See *landing gear without stock brakes* below.*
 
 About the autobrake:
 
 - It holds a **deceleration**, applying the wheel brakes partially. The **Brakes action group is not touched**: airbrakes or spoilers you put on it stay yours, and the brake light next to the altimeter stays off.
 - It works within the **brake %** you set on each wheel in the editor.
-- It **eases off** if the nose dips, the heading runs away or part of the gear is in the air.
+- It **lets go** if the nose dips or part of the gear is in the air, and brakes **half as hard** if the heading runs away.
 - **Hold the brake key** and the brakes are yours at full strength; let go and APR takes over again.
 - Landing gear without stock brakes (some part mods): APR taps the Brakes group on and off instead (*no wheel brakes, pulsing the Brakes group*). Everything on that group pulses with it, and the braking is jerky.
 - **autobrake 0** switches it off: APR steers, you brake.
@@ -103,7 +109,7 @@ Some runway definitions put the glideslope antenna right on the threshold, so th
 | go around above (m) | 10 | Bounce height that triggers it. |
 | climb to (m above rwy) | 300 | Where the go-around ends. |
 | aim point past GS antenna (m) | 0 | Per runway. |
-| gear height (m), ground pitch (deg) | measured | Measured at launch, or with *Set gear height* when parked. |
+| gear height (m), ground pitch (deg) | measured | Measured at launch or the first time the craft is parked on level ground, or with *Set gear height*. |
 
 All per craft, except the aim point. **Advanced** holds the flare, ground and brake gains, shared by all craft: leave them alone unless an aircraft misbehaves.
 
