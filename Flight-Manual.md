@@ -72,7 +72,7 @@ Here is the Approach window:
 
 ![The Approach window, annotated](images/fm-03-window-tour.png)
 
-> *The screenshots were taken on a modded Kerbin, where the runways are listed as KSC09 and KSC27 and sit higher: 319 m instead of 70 m. Two of them, the Runways window and the minimums, are from v1.1: the Approach window had no Autoland and Ground assist rows yet.*
+> *The screenshots were taken on a modded Kerbin, where the runways are listed as KSC09 and KSC27 and sit higher: 319 m instead of 70 m.*
 
 | # | Line | What it tells you |
 |---|---|---|
